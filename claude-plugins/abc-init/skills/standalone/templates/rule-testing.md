@@ -17,12 +17,14 @@ must follow — how to structure, name, reuse and run this project's tests.
 
 - Prefer the lowest test level that exercises the behavior; keep fast unit tests separate from slower integration/end-to-end tests
 
-## Durability
+## Principles
 
-- Aim for **end-to-end blackbox testing** that verifies intended outcomes and can easily be modified/extended;
-  avoid heavy mocking that emulates implementation details of dependencies (breaking on dependency changes is desired).
+- Aim for **end-to-end blackbox testing** that verifies intent/contract without pinning implementation details.
+- Tests are **sociable, not solitary**: lower layer infrastructure is used, breaking on dependency changes is desired.
+  Heavy mocking is a code smell to be questioned — only owned neighbors should be mocked.
 - **No absence-only tests.** An assertion that something is *not* there will not regress on a dead surface.
   Precede the absence with a liveness anchor in the same method.
+- **Never pin current behavior that has been identified as a defect** since green tests read as decisions.
 
 ## Reusability
 
