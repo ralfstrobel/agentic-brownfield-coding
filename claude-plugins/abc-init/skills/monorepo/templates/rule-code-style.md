@@ -33,9 +33,11 @@ an autoformatter/linter does not already enforce.
 
 ## Naming
 
+Good names derive from the natural flow of language and reasoning: readers can expand them into who does what to what.
+Avoid grammatical metaphors (Halliday): reified abstract nouns, participles that misstate the relation.
+
 - Classes: name after their specific responsibility. Prefer names that describe what the class *is* or *does*
-  (`*Registry`, `*Factory`, `*Compiler`, …). Avoid vague roles (`*Manager`, `*Helper`)
-  and reification of processes/outputs into abstract nouns (`*Resolver` over `*Resolution`).
+  (`*Registry`, `*Factory`, `*Compiler`, …). Avoid vague roles (`*Manager`, `*Helper`).
   Class names should be uniquely findable in a global search for easy referencing.
 - Methods: use a verb that describes how the result is produced (`build`, `resolve`, `parse`); reserve `get` for plain accessors
 - Actions: imperative verbs hinting at side effects (`activate()` over `setActive(true)`, `registerNode()` over `addNode()`)
@@ -45,7 +47,7 @@ an autoformatter/linter does not already enforce.
 - Booleans: read as an assertion about the instance (`supportsRetry()` over `isRetrySupported()`).
 - Scalars: Avoid type suffixes (`name` over `nameString`) unless needed for disambiguation.
 - Collections: Avoid type suffixes, use plural names (`nodes` over `nodeList`);
-  avoid reification: name a set by its members, not its production (`contributors` over `closure`).
+  name a set by its members, not its production (`contributors` over `closure`).
 
 ## Member Order
 
@@ -59,6 +61,7 @@ an autoformatter/linter does not already enforce.
 ## Comments
 
 - Use very sparingly and explain *why*, not *what* — let names carry the *what*
+  The naming rule against grammatical metaphors extends to prose - prefer natural sentences focused on actors and verbs.
 - Document the public API (purpose, conctracts)
 - Name the authority for ground-truth claims — preferably a durable, checkable reference
 - Avoid content that silently goes stale:
