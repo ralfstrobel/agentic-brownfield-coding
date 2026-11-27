@@ -10,12 +10,16 @@ INPUT=$(cat)
 FILE=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
 { [ -z "$FILE" ] || [ ! -f "$FILE" ]; } && exit 0
 
-REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || REPO_ROOT=$(pwd)
+# The harness names the project root; the shell's own directory may be elsewhere (another repository included).
+REPO_ROOT=${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}
 cd "$REPO_ROOT"
 
 REL_FILE="${FILE#"$REPO_ROOT"/}"
 
 # Register created files with the git index so they are visible to diff/status/mv/rm.
+# This addresses the root repository only. If the project nests further repositories (submodules, a polyrepo
+# checked out into subfolders), a file inside one is silently skipped here: run git from the file's own
+# directory instead (`git -C "$(dirname "$FILE")" add -N -- "$FILE"`), which picks the innermost repository.
 TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name // empty')
 if [ "$TOOL_NAME" = "Write" ]; then
     git -C "$REPO_ROOT" add -N -- "$REL_FILE" 2>/dev/null || true

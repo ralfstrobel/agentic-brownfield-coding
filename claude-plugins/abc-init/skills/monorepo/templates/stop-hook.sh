@@ -9,7 +9,8 @@ set -euo pipefail
 INPUT=$(cat)
 TRANSCRIPT_PATH=$(echo "$INPUT" | jq -r '.transcript_path // empty')
 
-REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || REPO_ROOT=$(pwd)
+# The harness names the project root; the shell's own directory may be elsewhere (another repository included).
+REPO_ROOT=${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}
 cd "$REPO_ROOT"
 
 # Only act on files the agent actually modified in this turn.
