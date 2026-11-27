@@ -9,7 +9,6 @@
     "disableAgentView": true,
     "disableAutoMode": "disable",
     "disableBundledSkills": true,
-    "disableBypassPermissionsMode": "disable",
     "disableSkillShellExecution": true,
     "disableWorkflows": true,
     "enableAllProjectMcpServers": true,
@@ -33,6 +32,10 @@
         "command": "bash .claude/statusline.sh"
     },
     "permissions": {
+        "disableAutoMode": "disable",
+        "disableBypassPermissionsMode": "disable",
+        "blockReadsOutsideWorkingDirectories": true,
+        "blockWritesOutsideWorkingDirectories": true,
         "allow": [
             "WebSearch",
             "WebFetch",
