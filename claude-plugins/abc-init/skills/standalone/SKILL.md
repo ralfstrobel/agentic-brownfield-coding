@@ -19,7 +19,7 @@ while continuing to speak to the user in the language of their choice.
 
 **Platform hint**: Instructions and templates assume a Linux host with GNU coreutils. Adapt to the detected user OS.
 - macOS   — Substitute BSD equivalents for GNU-only utilities.
-- Windows — Still use `.sh` files (skip irrelevant `chmod +x`), assuming Git Bash is available at runtime.
+- Windows — Still use `.sh` files, assuming Git Bash is available at runtime.
             Highlight this requirement in the Debriefing. Set `"shell": "bash"` on command hooks in `settings.json`.
             Omit the entire `sandbox` block from `settings.json` as long as bash sandboxing is unsupported.
 
@@ -82,7 +82,7 @@ The purpose of the interview is to include tribal project knowledge not captured
 ### 3a — Claude Code Settings
 
 1. Copy the [settings template](./templates/settings-template.json) to `<project-dir>/.claude/settings.json`
-2. Copy the [statusline template](./templates/statusline.sh) to `<project-dir>/.claude/statusline.sh` and make it executable (`chmod +x`).
+2. Copy the [statusline template](./templates/statusline.sh) to `<project-dir>/.claude/statusline.sh`.
 3. Replace the `{{PLACEHOLDERS}}` based on acquired context.
 4. Inject `{{GITIGNORE-EXCLUSIONS}}` into the sandbox config, limiting write access to version-controlled files only.
 
@@ -154,12 +154,12 @@ The project owner can fill in the correct code later.
 
 #### Post-Edit hook
 
-1. Copy the [template](./templates/post-edit-hook.sh) to `<project-dir>/.claude/hooks/post-edit.sh` and `chmod +x`.
+1. Copy the [template](./templates/post-edit-hook.sh) to `<project-dir>/.claude/hooks/post-edit.sh`.
 2. Replace `{{FILE-TYPE-CASES}}` with dispatching logic using the linting/formatting tools from Q9.
 
 #### Stop hook
 
-1. Copy the [template](./templates/stop-hook.sh) to `<project-dir>/.claude/hooks/stop.sh` and `chmod +x`.
+1. Copy the [template](./templates/stop-hook.sh) to `<project-dir>/.claude/hooks/stop.sh`.
 2. Replace the placeholders using the test framework from Q8 and conventions from Phase 1.
 3. Tailor the `append_test_coverage_reminder` strings to the project's review/testing culture;
    optionally add further conditional `append_reminder` calls for project-specific code change concerns.

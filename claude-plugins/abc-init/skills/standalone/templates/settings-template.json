@@ -65,7 +65,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post-edit.sh"
+                        "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post-edit.sh"
                     }
                 ]
             }
@@ -75,7 +75,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop.sh"
+                        "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop.sh"
                     }
                 ]
             }

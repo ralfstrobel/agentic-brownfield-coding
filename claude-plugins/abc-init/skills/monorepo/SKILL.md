@@ -19,7 +19,7 @@ while continuing to speak to the user in the language of their choice.
 
 **Platform hint**: Instructions and templates assume a Linux host with GNU coreutils. Adapt to the detected user OS.
 - macOS   — Substitute BSD equivalents for GNU-only utilities.
-- Windows — Still use `.sh` files (skip irrelevant `chmod +x`), assuming Git Bash is available at runtime.
+- Windows — Still use `.sh` files, assuming Git Bash is available at runtime.
             Highlight this requirement in the Debriefing. Set `"shell": "bash"` on command hooks in `settings.json`.
             Omit the entire `sandbox` block from `settings.json` as long as bash sandboxing is unsupported.
 
@@ -97,7 +97,7 @@ Go through **every** sub-project established in general question 7 and repeat th
 ### 3a — Claude Code Settings
 
 1. Copy the [settings template](./templates/settings-template.json) to `<project-dir>/.claude/settings.json`
-2. Copy the [statusline template](./templates/statusline.sh) to `<project-dir>/.claude/statusline.sh` and make it executable (`chmod +x`).
+2. Copy the [statusline template](./templates/statusline.sh) to `<project-dir>/.claude/statusline.sh`.
 3. Duplicate the permissions with the `{{SUB-PROJECT-PATH}}` placeholder for each sub-project.
 4. Inject `{{GITIGNORE-EXCLUSIONS}}` into the sandbox config, limiting write access to version-controlled files only.
 5. Replace general `{{PLACEHOLDERS}}` with answers from the general user interview questions.
@@ -189,13 +189,13 @@ The project owner can extend the hooks later.
 
 #### Post-Edit hook
 
-1. Copy the [template](./templates/post-edit-hook.sh) to `<project-dir>/.claude/hooks/post-edit.sh` and `chmod +x`.
+1. Copy the [template](./templates/post-edit-hook.sh) to `<project-dir>/.claude/hooks/post-edit.sh`.
 2. Replace `{{FILE-TYPE-CASES}}` with dispatching logic using the linting/formatting tools from all sub-projects' Q8.
    If handling of same file types differs between sub-projects, distinguish by path prefix before dispatching.
 
 #### Stop hook
 
-1. Copy the [template](./templates/stop-hook.sh) to `<project-dir>/.claude/hooks/stop.sh` and `chmod +x`.
+1. Copy the [template](./templates/stop-hook.sh) to `<project-dir>/.claude/hooks/stop.sh`.
 2. Replace the placeholders using all sub-projects' test frameworks (Q7) and conventions from Phase 1.
    Only split the mapping further by sub-project if two sub-projects share technology but use different testing methods.
 3. Tailor the `append_test_coverage_reminder` strings to encompass all sub-projects' review/testing cultures;

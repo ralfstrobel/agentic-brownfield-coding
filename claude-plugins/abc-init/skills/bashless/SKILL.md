@@ -20,7 +20,7 @@ for consistency across the codebase, while continuing to speak to the user in th
 
 **Platform hint**: Instructions and templates assume a Linux host with GNU coreutils. Adapt to the detected user OS.
 - macOS   — Substitute BSD equivalents for GNU-only utilities.
-- Windows — Still use `.sh` files (skip irrelevant `chmod +x`), assuming Git Bash is available at runtime.
+- Windows — Still use `.sh` files, assuming Git Bash is available at runtime.
             Highlight this requirement in the Debriefing. Set `"shell": "bash"` on new command hooks in `settings.json`.
             Launch the MCP server via bash rather than putting the `.sh` path directly in `command`.
 
@@ -135,7 +135,7 @@ Check whether the current `.claude/settings.json` contains a `sandbox` configura
 
 ### 3a — CLI MCP Server
 
-1. Copy the [template](./templates/bash-commands-mcp.sh) to `<project-dir>/.claude/mcp/bash-commands.sh` and make it executable (`chmod +x`).
+1. Copy the [template](./templates/bash-commands-mcp.sh) to `<project-dir>/.claude/mcp/bash-commands.sh`.
 2. Adjust the command execution wrappers to match the project's execution environment.
 3. Uncomment and adapt the `run_local_sandboxed` wrapper based on the target operating system,
    independent of whether a sandboxing tool is actually installed, ensuring the function is available.
@@ -155,7 +155,8 @@ Check whether the current `.claude/settings.json` contains a `sandbox` configura
      "mcpServers": {
        "bash": {
          "type": "stdio",
-         "command": ".claude/mcp/bash-commands.sh"
+         "command": "bash",
+         "args": [".claude/mcp/bash-commands.sh"]
        }
      }
    }
@@ -174,7 +175,7 @@ If such a mechanism already exists, skip the rest of this step.
    - **Amend existing hook** — For each `PostToolUse` hook script that exists and already handles `Write` events.
    - **Create minimal hook** — Create a new hook script `.claude/hooks/post-write.sh`,
 3. Write the missing logic to the chosen script, using the [template](./templates/git-add-hook.sh) as inspiration.
-4. Register a new hook script as a `PostToolUse` with matcher `Write` and make the script executable.
+4. Register a new hook script as a `PostToolUse` with matcher `Write`.
 
 ### 3c — Update Agent Instructions
 
